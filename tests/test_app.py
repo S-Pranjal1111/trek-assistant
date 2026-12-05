@@ -137,6 +137,23 @@ def test_gemini_answer_is_parsed_and_cleaned():
     assert "$740" in system and "WhatsApp" in system and "don't ask for it" in system
 
 
+def test_backup_model_used_when_main_is_busy():
+    ok = {"reply": "Hi!", "language": "en", "handoff": False, "handoff_reason": "", "lead": {}}
+    asked = []
+
+    def handler(request):
+        asked.append(request.url.path.split("/")[-1])
+        if "main" in request.url.path:
+            return httpx.Response(429, json={"error": {"message": "quota"}})
+        return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": json.dumps(ok)}]}}]})
+
+    s = Settings(gemini_api_key="k", gemini_model="main", gemini_fallback_model="backup")
+    out = brain.respond(s, {}, [], [], [{"role": "guest", "text": "hi"}], None, "web",
+                        httpx.Client(transport=httpx.MockTransport(handler)))
+    assert out["reply"] == "Hi!" and "error" not in out
+    assert asked == ["main:generateContent", "backup:generateContent"]
+
+
 def test_empty_model_reply_becomes_handoff():
     assert brain.normalize({"reply": "", "handoff": False})["handoff"] is True
 

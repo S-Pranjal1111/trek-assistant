@@ -7,7 +7,8 @@ from dotenv import load_dotenv
 @dataclass(frozen=True)
 class Settings:
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-flash-latest"
+    gemini_model: str = "gemini-2.5-flash"
+    gemini_fallback_model: str = "gemini-flash-lite-latest"
     admin_token: str = ""
     db_path: str = "data/assistant.db"
     whatsapp_token: str = ""
@@ -30,6 +31,7 @@ class Settings:
         return cls(
             gemini_api_key=env("GEMINI_API_KEY"),
             gemini_model=env("GEMINI_MODEL", cls.gemini_model),
+            gemini_fallback_model=env("GEMINI_FALLBACK_MODEL", cls.gemini_fallback_model),
             admin_token=env("ADMIN_TOKEN"),
             db_path=env("DB_PATH", cls.db_path),
             whatsapp_token=env("WHATSAPP_TOKEN"),

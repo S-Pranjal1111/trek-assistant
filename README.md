@@ -33,7 +33,8 @@ Open http://127.0.0.1:8010 for the chat and http://127.0.0.1:8010/admin for the 
 | Setting | What it does |
 |---|---|
 | `GEMINI_API_KEY` | Turns the AI on. Free key at https://aistudio.google.com/apikey |
-| `GEMINI_MODEL` | Default `gemini-flash-latest` |
+| `GEMINI_MODEL` | Default `gemini-2.5-flash` (about 1.5 s per reply) |
+| `GEMINI_FALLBACK_MODEL` | Tried when the main model is busy or over its free limit. Default `gemini-flash-lite-latest` |
 | `ADMIN_TOKEN` | Password for `/admin`. **Required once it's online.** |
 | `DB_PATH` | SQLite file, default `data/assistant.db` |
 | `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID` | From the Meta app's WhatsApp > API setup page |

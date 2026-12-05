@@ -6,7 +6,8 @@ SAMPLE_BUSINESS = {
              "Manaslu regions, plus custom tours and holidays in Nepal.",
     "location": "Lakeside, Pokhara, Nepal. We can also meet guests in Kathmandu by appointment.",
     "office_hours": "Sunday to Friday, 9:00 to 18:00 Nepal time. Closed Saturdays.",
-    "contact": "WhatsApp or phone during office hours; our team replies to messages the next working morning.",
+    "contact": "WhatsApp or phone during office hours; messages after hours are answered the next working "
+               "morning. 24-hour emergency line for guests on trek: +977 9800000000 (sample number).",
     "booking_process": "Guests share their name, trek, start date, group size and WhatsApp number. Our team checks "
                        "guide availability and confirms by WhatsApp or email with a final quote. A booking is only "
                        "confirmed once our team confirms it in writing.",
