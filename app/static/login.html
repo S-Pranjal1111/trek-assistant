@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team login</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="login">
+    <h1>Team login</h1>
+    <form id="form">
+      <input id="token" type="password" placeholder="Password" autocomplete="current-password" required>
+      <button class="primary">Log in</button>
+      <div class="error" id="error"></div>
+    </form>
+  </div>
+  <script>
+    document.getElementById("form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token: document.getElementById("token").value }),
+      });
+      if (res.ok) location.href = "/admin";
+      else document.getElementById("error").textContent = "Wrong password.";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat with us</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="chat">
+    <header>
+      <h1 id="biz">Chat with us</h1>
+      <p>Usually replies in a few seconds · English / नेपाली</p>
+    </header>
+    <div class="demo-note">Demo with sample treks and sample prices</div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="chips" id="chips">
+      <button type="button">How much is Annapurna Base Camp for 2 people?</button>
+      <button type="button">Which trek is good for 5 days?</button>
+      <button type="button">मर्दी हिमाल ट्रेक कति दिनको हो?</button>
+      <button type="button">Can you give me a discount?</button>
+      <button type="button">I want to book Poon Hill</button>
+    </div>
+    <form class="composer" id="form">
+      <textarea id="text" rows="1" placeholder="Type a message" maxlength="2000" aria-label="Message"></textarea>
+      <button class="primary" id="send">Send</button>
+    </form>
+  </div>
+  <script src="/static/chat.js"></script>
+</body>
+</html>

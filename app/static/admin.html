@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team inbox</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="admin">
+  <header>
+    <h1 id="biz">Team inbox</h1>
+    <nav class="tabs" id="tabs">
+      <button data-tab="inbox" class="on">Conversations <span class="badge needs_human" id="needs" hidden></span></button>
+      <button data-tab="leads">Leads</button>
+      <button data-tab="treks">Treks &amp; prices</button>
+      <button data-tab="business">Agency info</button>
+    </nav>
+    <div class="right">
+      <span class="muted" id="mode"></span>
+      <a href="/" target="_blank"><button type="button">Open guest chat</button></a>
+      <button type="button" id="logout" hidden>Log out</button>
+    </div>
+  </header>
+  <div id="banners"></div>
+  <main class="view" id="view"></main>
+  <script src="/static/admin.js"></script>
+</body>
+</html>
